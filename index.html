@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rob & Anna's Kefalonia Adventure 🇬🇷</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #1e40af;
+            --accent-gold: #fbbf24;
+            --white: #ffffff;
+            --light-gray: #f8fafc;
+            --dark-gray: #334155;
+            --text-gray: #64748b;
+            --success-green: #10b981;
+            --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+        }
+
+        .progress-bar {
+            background: #e2e8f0;
+            border-radius: 50px;
+            height: 20px;
+            overflow: hidden;
+            margin: 2rem auto;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, var(--success-green), var(--accent-gold));
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 50px;
+        }
+
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-weight: 600;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .main-content {
+            background: var(--white);
+            margin: 2rem 0;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: var(--light-gray);
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .nav-tab {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 1.5rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-tab.active {
+            background: var(--white);
+            color: var(--primary-blue);
+            border-bottom-color: var(--accent-gold);
+        }
+
+        .nav-tab:hover {
+            background: rgba(30, 64, 175, 0.05);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 2rem;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .day-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--accent-gold);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .day-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .day-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary-blue);
+            margin: 0;
+        }
+
+        .day-date {
+            background: var(--accent-gold);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .activity-list {
+            list-style: none;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .activity-item:hover {
+            background: rgba(255, 255, 255, 1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .activity-checkbox {
+            margin-right: 1rem;
+            transform: scale(1.5);
+            accent-color: var(--success-green);
+            cursor: pointer;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--dark-gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .activity-description {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        .activity-time {
+            background: var(--primary-blue);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-left: 1rem;
+        }
+
+        .completed {
+            opacity: 0.6;
+            text-decoration: line-through;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .accommodation-grid, .restaurant-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .place-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .place-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .place-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, var(--primary-blue), var(--accent-gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .place-content {
+            padding: 1.5rem;
+        }
+
+        .place-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .place-type {
+            background: var(--accent-gold);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .place-description {
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .place-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stars {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+        }
+
+        .floating-action {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--success-green);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .floating-action:hover {
+            transform: scale(1.1);
+            background: #059669;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .nav-tabs {
+                flex-direction: column;
+            }
+
+            .accommodation-grid, .restaurant-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .day-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .activity-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .activity-time {
+                margin-left: 0;
+                margin-top: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="hero-title">Rob & Anna's Kefalonia Adventure</h1>
+            <p class="hero-subtitle">12 Days of Greek Island Magic ✨</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+                <div class="progress-text" id="progressText">0% Complete</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="main-content">
+            <nav class="nav-tabs">
+                <button class="nav-tab active" onclick="showTab('itinerary')">🗓️ Itinerary</button>
+                <button class="nav-tab" onclick="showTab('accommodation')">🏨 Stay</button>
+                <button class="nav-tab" onclick="showTab('dining')">🍽️ Dine</button>
+            </nav>
+
+            <div id="itinerary" class="tab-content active">
+                <div class="day-card">
+                    <div class="day-header">
+                        <h3 class="day-title">Day 1 - Arrival & Argostoli</h3>
+                        <span class="day-date">Sept 1</span>
+                    </div>
+                    <ul class="activity-list">
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Airport pickup & check-in</div>
+                                <div class="activity-description">Arrive at Kefalonia Airport, transfer to accommodation</div>
+                            </div>
+                            <span class="activity-time">2:00 PM</span>
+                        </li>
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Explore Argostoli town center</div>
+                                <div class="activity-description">Stroll the pedestrian street, visit local shops</div>
+                            </div>
+                            <span class="activity-time">5:00 PM</span>
+                        </li>
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Welcome dinner at Casa Grec</div>
+                                <div class="activity-description">Traditional Greek cuisine with sea views</div>
+                            </div>
+                            <span class="activity-time">7:30 PM</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <h3 class="day-title">Day 2 - Hidden Beach Discovery</h3>
+                        <span class="day-date">Sept 2</span>
+                    </div>
+                    <ul class="activity-list">
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Vouti Beach - Secret Paradise</div>
+                                <div class="activity-description">Crystal-clear waters, rugged cliffs, peaceful atmosphere</div>
+                            </div>
+                            <span class="activity-time">9:00 AM</span>
+                        </li>
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Lunch at Kaminia Beach Kantina</div>
+                                <div class="activity-description">Best local food on the island according to locals</div>
+                            </div>
+                            <span class="activity-time">1:00 PM</span>
+                        </li>
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Fteri Beach exploration</div>
+                                <div class="activity-description">Turquoise waters, white cliffs, pristine nature</div>
+                            </div>
+                            <span class="activity-time">3:30 PM</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <h3 class="day-title">Day 3 - Wine & Village Charm</h3>
+                        <span class="day-date">Sept 3</span>
+                    </div>
+                    <ul class="activity-list">
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Gentilini Winery Experience</div>
+                                <div class="activity-description">Boutique family winery, unique Kefalonian varieties</div>
+                            </div>
+                            <span class="activity-time">10:00 AM</span>
+                        </li>
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Asos Village exploration</div>
+                                <div class="activity-description">Multicolored houses, Venetian castle ruins, authentic charm</div>
+                            </div>
+                            <span class="activity-time">2:00 PM</span>
+                        </li>
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Sunset at Asos Bay</div>
+                                <div class="activity-description">Panoramic views over the Ionian Sea</div>
+                            </div>
+                            <span class="activity-time">7:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <h3 class="day-title">Day 4 - Beekeeping & Nature</h3>
+                        <span class="day-date">Sept 4</span>
+                    </div>
+                    <ul class="activity-list">
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Honeybee Hive Experience</div>
+                                <div class="activity-description">Walk through hive with local beekeeping expert</div>
+                            </div>
+                            <span class="activity-time">10:00 AM</span>
+                        </li>
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Mount Ainos National Park</div>
+                                <div class="activity-description">Pine forests, endemic wildlife, semi-wild horses</div>
+                            </div>
+                            <span class="activity-time">2:00 PM</span>
+                        </li>
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Hiking Ainos trails</div>
+                                <div class="activity-description">Spot rare Abies Cephalonica fir trees</div>
+                            </div>
+                            <span class="activity-time">3:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <h3 class="day-title">Day 5 - Fiskardo & Maritime Heritage</h3>
+                        <span class="day-date">Sept 5</span>
+                    </div>
+                    <ul class="activity-list">
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Fiskardo village morning</div>
+                                <div class="activity-description">Charming maritime town, crystal-clear bays</div>
+                            </div>
+                            <span class="activity-time">9:00 AM</span>
+                        </li>
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Boat trip to hidden coves</div>
+                                <div class="activity-description">Access secluded beaches only reachable by boat</div>
+                            </div>
+                            <span class="activity-time">11:00 AM</span>
+                        </li>
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Seafood lunch at Fiskardo harbor</div>
+                                <div class="activity-description">Fresh catch of the day with harbor views</div>
+                            </div>
+                            <span class="activity-time">1:30 PM</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <h3 class="day-title">Day 6 - Historic Bridges & Lagoons</h3>
+                        <span class="day-date">Sept 6</span>
+                    </div>
+                    <ul class="activity-list">
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">De Bosset Bridge visit</div>
+                                <div class="activity-description">Historic 19th-century bridge over Koutavos Lagoon</div>
+                            </div>
+                            <span class="activity-time">9:30 AM</span>
+                        </li>
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Koutavos Lagoon exploration</div>
+                                <div class="activity-description">Natural habitat, birdwatching, peaceful walks</div>
+                            </div>
+                            <span class="activity-time">10:30 AM</span>
+                        </li>
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Robola Wine Cooperative tasting</div>
+                                <div class="activity-description">Learn winemaking process, sample local Robola wines</div>
+                            </div>
+                            <span class="activity-time">3:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <h3 class="day-title">Day 7 - Relaxation & Beach Day</h3>
+                        <span class="day-date">Sept 7</span>
+                    </div>
+                    <ul class="activity-list">
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Leisurely morning at accommodation</div>
+                                <div class="activity-description">Sleep in, enjoy breakfast, relax by the pool</div>
+                            </div>
+                            <span class="activity-time">Until 11 AM</span>
+                        </li>
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Beach hopping afternoon</div>
+                                <div class="activity-description">Visit 2-3 favorite beaches from the week</div>
+                            </div>
+                            <span class="activity-time">12:00 PM</span>
+                        </li>
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Spa treatment or massage</div>
+                                <div class="activity-description">Couples massage at local wellness center</div>
+                            </div>
+                            <span class="activity-time">6:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <h3 class="day-title">Day 8 - Adventure & Caves</h3>
+                        <span class="day-date">Sept 8</span>
+                    </div>
+                    <ul class="activity-list">
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Underground lake boat ride</div>
+                                <div class="activity-description">Melissani Cave's ethereal underground lake</div>
+                            </div>
+                            <span class="activity-time">10:00 AM</span>
+                        </li>
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Drogarati Cave exploration</div>
+                                <div class="activity-description">Impressive stalactites and acoustics</div>
+                            </div>
+                            <span class="activity-time">12:00 PM</span>
+                        </li>
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Traditional taverna dinner</div>
+                                <div class="activity-description">Authentic Greek feast in mountain village</div>
+                            </div>
+                            <span class="activity-time">7:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <h3 class="day-title">Day 9 - Coastal Adventure</h3>
+                        <span class="day-date">Sept 9</span>
+                    </div>
+                    <ul class="activity-list">
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Myrtos Beach revisit</div>
+                                <div class="activity-description">World-famous beach from different viewpoint</div>
+                            </div>
+                            <span class="activity-time">9:00 AM</span>
+                        </li>
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Coastal hiking trail</div>
+                                <div class="activity-description">Discover lesser-known viewpoints along the coast</div>
+                            </div>
+                            <span class="activity-time">11:30 AM</span>
+                        </li>
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Picnic lunch with sea views</div>
+                                <div class="activity-description">Prepared basket from local deli</div>
+                            </div>
+                            <span class="activity-time">1:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <h3 class="day-title">Day 10 - Cultural Immersion</h3>
+                        <span class="day-date">Sept 10</span>
+                    </div>
+                    <ul class="activity-list">
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Local cooking class</div>
+                                <div class="activity-description">Learn to make traditional Greek dishes</div>
+                            </div>
+                            <span class="activity-time">10:00 AM</span>
+                        </li>
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Artisan workshop visit</div>
+                                <div class="activity-description">Local pottery or jewelry making demonstration</div>
+                            </div>
+                            <span class="activity-time">2:00 PM</span>
+                        </li>
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Traditional Greek music evening</div>
+                                <div class="activity-description">Live bouzouki performance at local taverna</div>
+                            </div>
+                            <span class="activity-time">8:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <h3 class="day-title">Day 11 - Final Adventures</h3>
+                        <span class="day-date">Sept 11</span>
+                    </div>
+                    <ul class="activity-list">
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Sunrise photography session</div>
+                                <div class="activity-description">Capture golden hour at your favorite spots</div>
+                            </div>
+                            <span class="activity-time">6:30 AM</span>
+                        </li>
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Last-minute souvenir shopping</div>
+                                <div class="activity-description">Local honey, olive oil, handmade crafts</div>
+                            </div>
+                            <span class="activity-time">10:00 AM</span>
+                        </li>
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Farewell dinner at special restaurant</div>
+                                <div class="activity-description">Celebrate the amazing journey together</div>
+                            </div>
+                            <span class="activity-time">8:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <h3 class="day-title">Day 12 - Departure</h3>
+                        <span class="day-date">Sept 12</span>
+                    </div>
+                    <ul class="activity-list">
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Leisurely final breakfast</div>
+                                <div class="activity-description">Savor last moments of Greek island life</div>
+                            </div>
+                            <span class="activity-time">9:00 AM</span>
+                        </li>
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Pack and check out</div>
+                                <div class="activity-description">Final preparations for departure</div>
+                            </div>
+                            <span class="activity-time">11:00 AM</span>
+                        </li>
+                        <li class="activity-item">
+                            <input type="checkbox" class="activity-checkbox" onchange="updateProgress()">
+                            <div class="activity-content">
+                                <div class="activity-name">Airport transfer</div>
+                                <div class="activity-description">Journey home with incredible memories</div>
+                            </div>
+                            <span class="activity-time">1:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="accommodation" class="tab-content">
+                <h2 class="section-title">Where to Stay</h2>
+                <div class="accommodation-grid">
+                    <div class="place-card">
+                        <div class="place-image">🏨</div>
+                        <div class="place-content">
+                            <h3 class="place-name">Emelisse Art Hotel</h3>
+                            <span class="place-type">Luxury Boutique</span>
+                            <p class="place-description">Stunning clifftop location in Fiskardo with panoramic sea views. Perfect for couples seeking luxury and tranquility with unique artistic touches throughout.</p>
+                            <div class="place-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span>Adults Only Resort</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="place-card">
+                        <div class="place-image">🏖️</div>
+                        <div class="place-content">
+                            <h3 class="place-name">Maritimo Beach Hotel</h3>
+                            <span class="place-type">Beachfront Resort</span>
+                            <p class="place-description">Direct beach access at Ammes Beach with elegant rooms and exceptional service. Features private beach area and world-class spa facilities.</p>
+                            <div class="place-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span>Private Beach</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="place-card">
+                        <div class="place-image">🏡</div>
+                        <div class="place-content">
+                            <h3 class="place-name">Villa Apollon</h3>
+                            <span class="place-type">Private Villa</span>
+                            <p class="place-description">Secluded villa with infinity pool overlooking the Ionian Sea. Perfect for couples wanting privacy and luxury with traditional Greek architecture.</p>
+                            <div class="place-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span>Infinity Pool</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="place-card">
+                        <div class="place-image">🌿</div>
+                        <div class="place-content">
+                            <h3 class="place-name">Argile Resort & Spa</h3>
+                            <span class="place-type">Wellness Resort</span>
+                            <p class="place-description">Eco-luxury resort in Poros with award-winning spa and farm-to-table dining. Surrounded by olive groves with stunning mountain views.</p>
+                            <div class="place-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span>Award-winning Spa</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="dining" class="tab-content">
+                <h2 class="section-title">Where to Dine</h2>
+                <div class="restaurant-grid">
+                    <div class="place-card">
+                        <div class="place-image">🍽️</div>
+                        <div class="place-content">
+                            <h3 class="place-name">Casa Grec</h3>
+                            <span class="place-type">Fine Dining</span>
+                            <p class="place-description">Sophisticated Greek cuisine with modern twists. Waterfront location in Argostoli with impeccable service and wine selection featuring local Robola wines.</p>
+                            <div class="place-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span>Romantic Atmosphere</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="place-card">
+                        <div class="place-image">🐟</div>
+                        <div class="place-content">
+                            <h3 class="place-name">Kaminia Beach Kantina</h3>
+                            <span class="place-type">Local Favorite</span>
+                            <p class="place-description">Hidden gem serving the best local food on the island. Family-run taverna with fresh seafood and traditional recipes passed down through generations.</p>
+                            <div class="place-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span>Authentic Local</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="place-card">
+                        <div class="place-image">🦞</div>
+                        <div class="place-content">
+                            <h3 class="place-name">Tassia Restaurant</h3>
+                            <span class="place-type">Seafood Specialist</span>
+                            <p class="place-description">Legendary Fiskardo restaurant run by cookbook author Tassia Dendrinou. Famous for creative seafood dishes using catch of the day and organic vegetables.</p>
+                            <div class="place-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span>Celebrity Chef</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="place-card">
+                        <div class="place-image">🍷</div>
+                        <div class="place-content">
+                            <h3 class="place-name">Oinops Wine Bar</h3>
+                            <span class="place-type">Wine & Tapas</span>
+                            <p class="place-description">Sophisticated wine bar in Argostoli specializing in Greek wines and small plates. Perfect for romantic evening with extensive Kefalonian wine selection.</p>
+                            <div class="place-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span>Wine Specialist</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="place-card">
+                        <div class="place-image">🥘</div>
+                        <div class="place-content">
+                            <h3 class="place-name">Platanos Restaurant</h3>
+                            <span class="place-type">Traditional Taverna</span>
+                            <p class="place-description">Charming village taverna in Assos serving home-cooked meals under ancient plane trees. Famous for slow-cooked lamb and traditional meat pie (kreatopita).</p>
+                            <div class="place-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span>Village Charm</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="place-card">
+                        <div class="place-image">🌅</div>
+                        <div class="place-content">
+                            <h3 class="place-name">Sunset Restaurant</h3>
+                            <span class="place-type">Scenic Dining</span>
+                            <p class="place-description">Clifftop restaurant with breathtaking sunset views over the Ionian Sea. Mediterranean cuisine with emphasis on fresh local ingredients and romantic ambiance.</p>
+                            <div class="place-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span>Sunset Views</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <button class="floating-action" onclick="resetProgress()" title="Reset Progress">🔄</button>
+
+    <script>
+        function showTab(tabName) {
+            const tabs = document.querySelectorAll('.tab-content');
+            const navTabs = document.querySelectorAll('.nav-tab');
+            
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            navTabs.forEach(navTab => {
+                navTab.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('.activity-checkbox');
+            const checked = document.querySelectorAll('.activity-checkbox:checked');
+            const progress = (checked.length / checkboxes.length) * 100;
+            
+            const progressFill = document.getElementById('progressFill');
+            const progressText = document.getElementById('progressText');
+            
+            progressFill.style.width = progress + '%';
+            progressText.textContent = Math.round(progress) + '% Complete';
+            
+            checkboxes.forEach(checkbox => {
+                const activityItem = checkbox.closest('.activity-item');
+                if (checkbox.checked) {
+                    activityItem.classList.add('completed');
+                } else {
+                    activityItem.classList.remove('completed');
+                }
+            });
+            
+            localStorage.setItem('kefalonia-progress', JSON.stringify({
+                progress: progress,
+                checkedItems: Array.from(checked).map(cb => Array.from(checkboxes).indexOf(cb))
+            }));
+        }
+
+        function resetProgress() {
+            if (confirm('Are you sure you want to reset all progress?')) {
+                const checkboxes = document.querySelectorAll('.activity-checkbox');
+                checkboxes.forEach(checkbox => {
+                    checkbox.checked = false;
+                });
+                updateProgress();
+                localStorage.removeItem('kefalonia-progress');
+            }
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('kefalonia-progress');
+            if (saved) {
+                const data = JSON.parse(saved);
+                const checkboxes = document.querySelectorAll('.activity-checkbox');
+                
+                data.checkedItems.forEach(index => {
+                    if (checkboxes[index]) {
+                        checkboxes[index].checked = true;
+                    }
+                });
+                
+                updateProgress();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProgress();
+            
+            const checkboxes = document.querySelectorAll('.activity-checkbox');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', updateProgress);
+            });
+        });
+    </script>
+</body>
+</html>
